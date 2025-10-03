@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Appointment Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      background: #fff;
+      width: 950px;
+      border-radius: 8px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    /* ✅ Blue Header */
+    .header {
+      background: #1976D2; /* Blue header */
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+
+    .header select {
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      width: 250px;
+      background: white;
+      color: #1976D2;
+      font-weight: bold;
+    }
+
+    .header button {
+      background: #0D47A1;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .header button:hover {
+      background: #06306d;
+    }
+
+    .form-body {
+      padding: 25px 30px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .form-group input, 
+    .form-group select {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    .form-group input:focus, 
+    .form-group select:focus {
+      border-color: #1976D2;
+      outline: none;
+    }
+
+    .footer {
+      text-align: right;
+      margin-top: 20px;
+    }
+
+    .footer button {
+      background: #1976D2;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .footer button:hover {
+      background: #0D47A1;
+    }
+
+    .required {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+
+  <!-- ✅ Blue Header Section -->
+  <div class="header">
+    <select id="selectPatient">
+      <option value="">Select Patient</option>
+      <option>John Doe</option>
+      <option>Jane Smith</option>
+      <option>Michael Johnson</option>
+    </select>
+    <button type="button" onclick="addPatient()">+ New Patient</button>
+  </div>
+
+  <!-- Form Body -->
+  <div class="form-body">
+
+    <!-- Row 1 -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Date <span class="required">*</span></label>
+        <input type="date" id="date" required>
+      </div>
+      <div class="form-group">
+        <label>Time Range <span class="required">*</span></label>
+        <select id="timeRange" required>
+          <option value="">Select</option>
+          <option>09:00 AM - 10:00 AM</option>
+          <option>10:00 AM - 11:00 AM</option>
+          <option>11:00 AM - 12:00 PM</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Patient Name <span class="required">*</span></label>
+        <input type="text" id="patientName" required>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Gender</label>
+        <select id="gender">
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email">
+      </div>
+      <div class="form-group">
+        <label>Phone <span class="required">*</span></label>
+        <input type="tel" id="phone" required>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Doctor</label>
+        <select id="doctor">
+          <option value="">Select</option>
+          <option>George William</option>
+          <option>Helen Jones</option>
+          <option>Kofi Owusu Boahene</option>
+          <option>Akwasi Owusu</option>
+          <option>Samuel Mensah</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Appointment Priority</label>
+        <select id="priority">
+          <option value="">Select</option>
+          <option>Normal</option>
+          <option>Urgent</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Live Consultant (On Video Conference) <span class="required">*</span></label>
+        <select id="liveConsultant" required>
+          <option value="">Select</option>
+          <option>Yes</option>
+          <option>No</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Status</label>
+        <select id="status">
+          <option value="">Select</option>
+          <option>Confirmed</option>
+          <option>Pending</option>
+          <option>Cancelled</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Nurse</label>
+        <input type="text" id="nurse">
+      </div>
+    </div>
+
+    <!-- Row 5 -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Case ID</label>
+        <input type="text" id="caseId" value="CAS1779344205" readonly>
+      </div>
+      <div class="form-group">
+        <label>Encounter ID</label>
+        <input type="text" id="encounterId" value="ENC1779344205" readonly>
+      </div>
+      <div class="form-group">
+        <label>Payment Mode</label>
+        <select id="paymentMode">
+          <option value="">Select</option>
+          <option>Cash</option>
+          <option>Card</option>
+          <option>Insurance</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Payment Status</label>
+        <select id="paymentStatus">
+          <option value="">Select</option>
+          <option>Paid</option>
+          <option>Unpaid</option>
+          <option>Pending</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Row 6 (Footer) -->
+    <div class="footer">
+      <button onclick="validateForm()">Save</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function validateForm() {
+    const requiredFields = [
+      { id: "date", name: "Date" },
+      { id: "timeRange", name: "Time Range" },
+      { id: "patientName", name: "Patient Name" },
+      { id: "phone", name: "Phone" },
+      { id: "liveConsultant", name: "Live Consultant" }
+    ];
+
+    let missing = [];
+    requiredFields.forEach(field => {
+      const value = document.getElementById(field.id).value.trim();
+      if (value === "") {
+        missing.push(field.name);
+      }
+    });
+
+    if (missing.length > 0) {
+      alert("Please fill the required fields:\n- " + missing.join("\n- "));
+    } else {
+      alert("Form submitted successfully ✅");
+    }
+  }
+
+  function addPatient() {
+    alert("Redirecting to New Patient Registration Form...");
+  }
+</script>
+
+</body>
+</html>
+
